@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – Arroya{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="admin-eyebrow">PŘEHLED E-SHOPU</p><h1>Dashboard</h1><p>Vítej v administračním centru Arroya. Tady máš rychlý přehled aktuálního provozu.</p></div></div>
+<div class="dashboard-stats">
+  {% if stats.products is not none %}<section class="admin-panel dashboard-stat"><span>Produkty</span><strong>{{ stats.products }}</strong><small>V katalogu</small></section>{% endif %}
+  {% if stats.orders is not none %}<section class="admin-panel dashboard-stat"><span>Objednávky</span><strong>{{ stats.orders }}</strong><small>Celkem evidováno</small></section>{% endif %}
+  {% if stats.pending_orders is not none %}<section class="admin-panel dashboard-stat"><span>Čeká na vyřízení</span><strong>{{ stats.pending_orders }}</strong><small>Čeká na platbu nebo zpracování</small></section>{% endif %}
+  {% if stats.revenue is not none %}<section class="admin-panel dashboard-stat"><span>Hodnota objednávek</span><strong>{{ "%.2f"|format(stats.revenue) }} Kč</strong><small>Součet objednávek mimo storna</small></section>{% endif %}
+  {% if stats.users is not none %}<section class="admin-panel dashboard-stat"><span>Členové týmu</span><strong>{{ stats.users }}</strong><small>Administrátorské účty</small></section>{% endif %}
+</div>
+<div class="dashboard-columns">
+  {% if current_user.can("orders_read") %}<section class="admin-panel dashboard-section"><div class="dashboard-section-head"><div><h2>Poslední objednávky</h2><p>Nejnovější objednávky v e-shopu</p></div>{% if current_user.can('orders_read') %}<a class="btn-secondary btn-small" href="{{ url_for('admin_orders') }}">Všechny objednávky</a>{% endif %}</div>
+  <div class="table-panel"><table class="admin-table"><thead><tr><th>#</th><th>Zákazník</th><th>Stav</th><th>Celkem</th></tr></thead><tbody>
+  {% for order in recent_orders %}<tr><td>#{{ order.id }}</td><td>{{ order.customer_name or '—' }}</td><td>{{ order.status }}</td><td>{{ order.total_price or 0 }} Kč</td></tr>{% else %}<tr><td colspan="4" class="empty-state">Zatím žádné objednávky.</td></tr>{% endfor %}
+  </tbody></table></div></section>{% endif %}
+  {% if current_user.can('audit_read') %}<section class="admin-panel dashboard-section"><div class="dashboard-section-head"><div><h2>Poslední aktivity</h2><p>Co se v administraci naposledy změnilo</p></div><a class="btn-secondary btn-small" href="{{ url_for('admin_activity') }}">Celá historie</a></div>
+  <div class="activity-preview">{% for item in recent_activities %}<div class="activity-preview-row"><div><strong>{{ item.description }}</strong><small>{{ item.actor_email or 'Systém' }}</small></div><time>{{ item.created_at.strftime('%d.%m. %H:%M') }}</time></div>{% else %}<p class="empty-state">Zatím nejsou zaznamenané aktivity.</p>{% endfor %}</div></section>{% endif %}
+</div>
+{% endblock %}

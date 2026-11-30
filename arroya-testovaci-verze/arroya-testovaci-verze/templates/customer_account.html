@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Můj účet – Arroya{% endblock %}
+{% block content %}
+<section class="customer-account-panel">
+    <h1>Můj účet</h1>
+    <p><strong>{{ customer.display_name }}</strong></p>
+    <p>{{ customer.email }}</p>
+    <div class="account-actions"><form method="post" action="{{ url_for('customer_logout') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit">Odhlásit se</button></form></div>
+    <h2>Moje hodnocení</h2>
+    {% for review in reviews %}<article class="review-card"><strong>{{ review.product.name }}</strong> · <span class="review-stars">{{ '★' * review.rating }}{{ '☆' * (5-review.rating) }}</span><time>{{ review.created_at.strftime('%Y-%m-%d') }}</time><p>{{ review.content }}</p></article>{% else %}<p>Zatím jsi nenapsal/a žádné hodnocení.</p>{% endfor %}
+</section>
+{% endblock %}

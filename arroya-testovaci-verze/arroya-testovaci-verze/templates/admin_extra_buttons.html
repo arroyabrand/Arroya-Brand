@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Extra tlačítka – Admin{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="admin-eyebrow">NASTAVENÍ</p><h1>Globální extra tlačítka</h1></div></div>
+<div class="admin-panel form-panel">
+    <form method="POST" class="admin-form">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label>Název tlačítka<input type="text" name="label" required></label>
+        <button class="btn-primary" type="submit">Přidat tlačítko</button>
+    </form>
+    <h3>Existující tlačítka</h3>
+    <ul class="extras-list">
+        {% for b in buttons %}
+        <li><strong>{{ b.label }}</strong>
+            <form method="POST" action="{{ url_for('admin_extra_button_delete', button_id=b.id) }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                <button class="btn-danger btn-small" type="submit">Smazat</button>
+            </form>
+        </li>
+        {% else %}<li>Zatím žádná extra tlačítka.</li>{% endfor %}
+    </ul>
+</div>
+{% endblock %}

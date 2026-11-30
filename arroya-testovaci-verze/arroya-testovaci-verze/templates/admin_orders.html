@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Objednávky – Arroya{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="admin-eyebrow">PRODEJ</p><h1>Objednávky</h1></div></div>
+<div class="admin-panel table-panel">
+  <table><thead><tr><th>Číslo</th><th>Zákazník</th><th>E-mail</th><th>Vytvořeno</th><th>Celkem</th><th>Stav</th></tr></thead><tbody>
+  {% for order in orders %}<tr>
+    <td>#{{ order.id }}</td><td>{{ order.customer_name }}</td><td>{{ order.email }}</td><td>{{ order.created_at }}</td><td>{{ order.total_price }} Kč</td>
+    <td>{% if current_user.can('orders_write') %}
+      <form class="order-status-form" method="post" action="{{ url_for('admin_order_update', order_id=order.id) }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <select name="status">{% for status in ['ČEKÁ NA PLATBU','ZAPLACENO','ZPRACOVÁVÁ SE','ODESLÁNO','DOKONČENO','STORNO'] %}<option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select>
+        <button class="btn-primary btn-small" type="submit">Uložit</button>
+      </form>
+    {% else %}<span class="status-pill">{{ order.status }}</span>{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="6" class="empty-state">Zatím žádné objednávky.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

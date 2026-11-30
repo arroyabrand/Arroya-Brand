@@ -1,0 +1,164 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* TĚLO */
+body {
+    font-family: Arial, sans-serif;
+    background: #0f0f15;
+    color: #e5e5e5;
+    min-height: 100vh;
+}
+
+/* NAVIGACE */
+header {
+    background: linear-gradient(90deg, #0f0f15, #1a1f2b, #0f0f15);
+    padding: 20px 40px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: auto;
+}
+
+
+.logo {
+    color: #4da3ff;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+.nav-right ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: #c7d7ff;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+    .nav-right a:hover {
+        color: #4da3ff;
+    }
+
+/* FULLSCREEN HERO */
+.hero-fullscreen {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #0f0f15, #1a1f2b, #0f0f15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 80px; /* aby nepřekrývala navigaci */
+}
+
+    .hero-fullscreen h1 {
+        font-size: 140px;
+        color: #4da3ff;
+        letter-spacing: 12px;
+        text-shadow: 0 0 50px rgba(77,163,255,0.7);
+    }
+
+
+footer {
+    background: #0f0f15;
+    padding: 20px;
+    text-align: center;
+    color: #777;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    margin-top: 40px;
+}
+
+/* FIX: product detail layout */
+.product-detail {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 40px !important;
+    padding: 60px !important;
+}
+
+.product-image img {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 16px !important;
+}
+
+.product-info {
+    display: block !important;
+}
+
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+}
+
+    .cart-table th, .cart-table td {
+        padding: 12px;
+        border-bottom: 1px solid #333;
+    }
+
+    .cart-table th {
+        color: #4da3ff;
+    }
+
+.flash-messages { max-width: 1200px; margin: 16px auto; padding: 0 20px; }
+.flash-message { padding: 11px 14px; margin-bottom: 8px; border-radius: 8px; background: #203b2c; color: #d7ffe5; }
+.flash-message.error { background: #49252a; color: #ffe0e4; }
+.customer-auth-wrap { max-width: 520px; margin: 60px auto; padding: 28px; border-radius: 14px; background: #1a1f2b; }
+.customer-auth-wrap h1 { color: #c7d7ff; margin-bottom: 20px; }
+.customer-auth-wrap label { display: block; margin: 14px 0 6px; color: #c7d7ff; }
+.customer-auth-wrap input { width: 100%; padding: 12px; border: 1px solid #394256; border-radius: 8px; background: #10141d; color: #fff; }
+.customer-auth-wrap button, .customer-auth-wrap .auth-button { display: inline-block; margin-top: 18px; padding: 12px 18px; border: 0; border-radius: 8px; background: #4da3ff; color: #10141d; font-weight: bold; text-decoration: none; cursor: pointer; }
+.customer-auth-wrap .google-button { display: block; text-align: center; background: #fff; color: #222; }
+.customer-auth-wrap .auth-note { color: #aaa; font-size: 13px; line-height: 1.5; margin-top: 18px; }
+.customer-auth-wrap a { color: #8fc4ff; }
+.customer-account-panel { max-width: 900px; margin: 50px auto; padding: 28px; background: #1a1f2b; border-radius: 14px; }
+.customer-account-panel h1, .customer-account-panel h2 { color: #c7d7ff; margin-bottom: 14px; }
+.customer-account-panel .account-actions { margin: 20px 0; }
+.customer-account-panel button { padding: 10px 16px; border: 0; border-radius: 8px; background: #4da3ff; cursor: pointer; font-weight: bold; }
+.privacy-draft-note { padding: 14px; border-left: 4px solid #e0b44c; background: #2b281d; color: #f6e5b2; margin-bottom: 20px; }
+
+
+/* Test-mode notice: visually distinct, while preserving the existing Arroya header. */
+.test-mode-banner {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 20px;
+    background: #fff4d8;
+    color: #5c4312;
+    border-bottom: 1px solid #ead7a6;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.test-mode-banner strong { margin-right: 5px; letter-spacing: .03em; }
+.test-mode-notice {
+    margin: 18px 0;
+    padding: 16px 18px;
+    border: 1px solid #ead7a6;
+    border-radius: 10px;
+    background: #fff8e8;
+    color: #5c4312;
+    line-height: 1.6;
+}
+.test-mode-notice strong { display: block; margin-bottom: 4px; }

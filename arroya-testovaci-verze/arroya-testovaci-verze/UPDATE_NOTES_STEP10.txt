@@ -1,0 +1,33 @@
+ARROYA – AKTUALIZACE STEP 10
+
+Tato aktualizace je určena pro VNĚJŠÍ složku arroya-eshop, ve které je app.py a ze které spouštíš `python app.py`.
+
+CO PŘIDÁVÁ
+- tlačítko „Zpět na produkty“ na detailu produktu;
+- více fotografií ke každému produktu, jejich přepínání šipkami na produktových kartách i na detailu;
+- správu dalších fotografií v administraci (přidání více souborů najednou a odstranění jednotlivých fotografií);
+- zákaznické účty: registrace, přihlášení a odhlášení přes e-mail a heslo;
+- připravené volitelné přihlášení přes Google OAuth;
+- recenze zákazníků s autorem, datem, hvězdičkami a textem;
+- průměrné hodnocení na produktových kartách;
+- základní stránku s informacemi o ochraně osobních údajů (před ostrým spuštěním je nutné doplnit údaje skutečného provozovatele).
+
+INSTALACE
+1. Zastav Flask aplikaci.
+2. Zálohuj celou aktuální složku projektu.
+3. Rozbal ZIP přímo do vnější složky `arroya-eshop`, kde je `app.py`.
+4. Potvrď přepsání souborů.
+5. V PowerShellu ve stejné složce spusť `pip install -r requirements.txt`.
+6. Spusť `python app.py`.
+
+DATABÁZE A OBRÁZKY
+- ZIP neobsahuje žádné databáze ani složku `static/uploads`.
+- Při startu aplikace se vytvoří nové tabulky pro zákaznické účty, recenze a galerie fotografií.
+- Pokud starší katalogová databáze ještě nemá sloupec `is_active`, přidá se s výchozí hodnotou aktivní. Existující produkty zůstanou zachované.
+- Stávající hlavní fotografie produktů zůstávají na svém místě.
+
+GOOGLE PŘIHLÁŠENÍ
+Google přihlášení je volitelné a bez OAuth údajů zůstane vypnuté. Postup nastavení je v souboru `GOOGLE_LOGIN_SETUP.md`. Client Secret nikdy neposílej v chatu ani jej nevkládej do ZIPu.
+
+POZNÁMKA K OCHRANĚ OSOBNÍCH ÚDAJŮ
+Stránka ochrany osobních údajů je pouze základní návrh. Před veřejným spuštěním doplň skutečnou identitu a kontaktní údaje správce, účely a právní základy, doby uchování a seznam zpracovatelů. Nejde o právně ověřené finální znění.

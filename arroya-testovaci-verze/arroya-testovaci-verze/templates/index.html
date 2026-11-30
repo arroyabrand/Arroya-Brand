@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Arroya – Produkty{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">{% endblock %}
+{% block content %}
+<section class="hero-fullscreen"><h1>ARROYA</h1></section>
+<div class="products-grid">
+    {% for p in products %}
+    {% set photos = gallery_images.get(p.id, []) %}
+    <article class="product-card-shell" data-card-href="{{ url_for('product_detail', product_id=p.id) }}" role="link" tabindex="0" aria-label="Zobrazit produkt {{ p.name }}">
+        <div class="product-card">
+            <div class="product-card-gallery" data-gallery data-images='{{ photos|tojson|forceescape }}'>
+                {% if photos %}<img data-gallery-image src="{{ photos[0] }}" alt="{{ p.name }}">{% else %}<img data-gallery-image src="{{ url_for('static', filename='img/default.png') }}" alt="{{ p.name }}">{% endif %}
+                {% if photos|length > 1 %}
+                <button class="gallery-arrow gallery-prev" type="button" data-gallery-prev aria-label="Předchozí fotografie">‹</button>
+                <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Další fotografie">›</button>
+                <span class="gallery-count" data-gallery-count>1 / {{ photos|length }}</span>
+                {% endif %}
+            </div>
+            <h3>{{ p.name }}</h3>
+            <p class="preview">{{ (p.description or '')[:80] }}{% if p.description and p.description|length > 80 %}…{% endif %}</p>
+            <p class="price">{{ "%.2f Kč"|format(p.price) }}</p>
+            {% set stats = rating_stats.get(p.id) %}
+            {% if stats %}<p class="product-card-rating"><span aria-label="Průměrné hodnocení">★ {{ "%.1f"|format(stats.average) }}/5</span> <small>({{ stats.count }} hodnocení)</small></p>{% else %}<p class="product-card-rating muted-rating">Zatím bez hodnocení</p>{% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+<script src="{{ url_for('static', filename='js/product_gallery.js') }}" defer></script>
+{% endblock %}

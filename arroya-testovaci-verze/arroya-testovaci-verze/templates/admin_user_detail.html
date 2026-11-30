@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Účet {{ user.login_email }} – Arroya{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="admin-eyebrow">SPRÁVA PŘÍSTUPŮ / DETAIL ÚČTU</p><h1>{{ user.login_email }}</h1><p>Informace o účtu a jeho oprávněních.</p></div><a class="btn-secondary" href="{{ url_for('admin_users') }}">← Zpět na členy týmu</a></div>
+<div class="account-summary-grid">
+  <section class="admin-panel account-summary-card"><span>E-mail</span><strong>{{ user.login_email }}</strong></section>
+  <section class="admin-panel account-summary-card"><span>Typ účtu</span><strong>{{ role_labels.get(user.role, 'Správce') }}</strong></section>
+  <section class="admin-panel account-summary-card"><span>Dvoufázové ověření (MFA)</span><strong>{{ 'Zapnuto' if user.totp_enabled else 'Čeká na nastavení' }}</strong></section>
+  <section class="admin-panel account-summary-card"><span>Stav účtu</span><strong>{{ 'Aktivní' if user.is_active else 'Deaktivovaný' }}</strong></section>
+  <section class="admin-panel account-summary-card"><span>Vytvořen</span><strong>{{ user.created_at.strftime('%d.%m.%Y %H:%M') if user.created_at else 'Neuvedeno' }}</strong></section>
+</div>
+{% if user.is_owner %}
+<section class="admin-panel form-panel"><h2>Chráněný účet vlastníka webu</h2><p>Tento hlavní účet nelze upravovat ani deaktivovat ze správy členů týmu.</p></section>
+{% else %}
+<section class="admin-panel form-panel account-permissions-panel">
+  <h2>Role a oprávnění</h2><p>Vyber, do kterých částí administrace má tento člen přístup. Zápisová oprávnění automaticky zahrnují také čtení.</p>
+  <form method="post" class="admin-form">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label>Typ účtu<select name="role"><option value="manager" {% if user.role == 'manager' %}selected{% endif %}>Správce</option>{% if current_user.is_owner %}<option value="business_owner" {% if user.role == 'business_owner' %}selected{% endif %}>Vlastník firmy</option>{% endif %}</select></label>
+    <fieldset><legend>Oprávnění</legend>
+      {% for key, label in permission_labels.items() %}
+      <label class="permission-option"><input type="checkbox" name="permissions" value="{{ key }}" {% if key in user.permissions %}checked{% endif %} {% if key == 'users_manage' and not current_user.is_owner %}disabled{% endif %}> <span>{{ label }}{% if key == 'users_manage' and not current_user.is_owner %}<small>Přidělit může pouze vlastník webu.</small>{% endif %}</span></label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit" class="btn-primary">Uložit oprávnění</button>
+  </form>
+  <div class="account-actions"><h2>Akce</h2><form method="post" action="{{ url_for('admin_user_toggle', user_id=user.id) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit" class="{{ 'btn-danger' if user.is_active else 'btn-primary' }}">{{ 'Deaktivovat účet' if user.is_active else 'Znovu aktivovat účet' }}</button></form></div>
+</section>
+{% endif %}
+{% endblock %}

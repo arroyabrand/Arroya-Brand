@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Historie aktivit – Arroya{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="admin-eyebrow">ZABEZPEČENÍ A DOHLED</p><h1>Historie aktivit</h1><p>Přehled změn provedených v administraci a přihlašovacích událostí.</p></div></div>
+<section class="admin-panel activity-filter-panel"><form method="get" class="activity-filters">
+<label>Uživatel<select name="user"><option value="">Všichni uživatelé</option>{% for actor in actors %}<option value="{{ actor }}" {% if selected_user == actor %}selected{% endif %}>{{ actor }}</option>{% endfor %}</select></label>
+<label>Typ akce<select name="action"><option value="">Všechny akce</option>{% for item in actions %}<option value="{{ item }}" {% if selected_action == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+<button class="btn-primary" type="submit">Filtrovat</button><a class="btn-secondary" href="{{ url_for('admin_activity') }}">Zrušit filtr</a>
+</form></section>
+<section class="admin-panel activity-table-panel"><div class="table-panel"><table class="admin-table"><thead><tr><th>Datum a čas</th><th>Kdo</th><th>Akce</th><th>Detail</th><th>IP adresa</th></tr></thead><tbody>
+{% for item in activities %}<tr><td>{{ item.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</td><td class="product-name">{{ item.actor_email or 'Systém' }}</td><td><span class="status-pill">{{ item.action }}</span></td><td>{{ item.description }}</td><td>{{ item.ip_address or '—' }}</td></tr>{% else %}<tr><td colspan="5" class="empty-state">Pro zvolené filtry nebyly nalezeny žádné záznamy.</td></tr>{% endfor %}
+</tbody></table></div><p class="activity-limit-note">Zobrazuje se nejvýše 250 nejnovějších záznamů.</p></section>
+{% endblock %}

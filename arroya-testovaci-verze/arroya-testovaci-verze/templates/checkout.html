@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Pokladna – Arroya{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css') }}">{% endblock %}
+{% block content %}
+<div class="cart-wrapper">
+    <a class="pd-back-button" href="{{ url_for('cart') }}">← Zpět do košíku</a>
+    <h1 class="cart-title">Pokladna</h1>
+    <div class="test-mode-notice">
+        <strong>Pokladna je v testovacím režimu vypnutá.</strong>
+        Můžeš si prohlédnout obsah košíku, ale nelze zadávat osobní ani doručovací údaje,
+        odeslat objednávku ani provést platbu. Údaje se na této stránce nesbírají.
+    </div>
+    {% if cart %}
+        <h2>Obsah košíku</h2>
+        <div class="cart-list">
+            {% for item in cart %}
+            <div class="cart-item">
+                <div class="cart-info">
+                    <h3>{{ item['name'] }}</h3>
+                    {% if item.get('size') %}<p>Velikost: <strong>{{ item['size'] }}</strong></p>{% endif %}
+                    <p>Množství: <strong>{{ item['quantity'] }}</strong></p>
+                    <p class="cart-price">{{ "%.2f Kč"|format(item['price'] * item['quantity']) }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="cart-total">Celkem: <strong>{{ "%.2f Kč"|format(total) }}</strong></p>
+    {% else %}
+        <p class="cart-empty">Košík je prázdný.</p>
+    {% endif %}
+    <a href="{{ url_for('cart') }}" class="cart-checkout-btn">Zpět do košíku</a>
+</div>
+{% endblock %}

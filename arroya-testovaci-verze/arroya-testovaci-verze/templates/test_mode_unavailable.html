@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Funkce není dostupná – Arroya{% endblock %}
+{% block content %}
+<div class="cart-container">
+    <h1>Funkce není v testovacím režimu dostupná</h1>
+    <div class="test-mode-notice"><strong>Tato funkce je dočasně vypnutá.</strong>
+        Zákaznické účty a přihlašování nejsou dostupné. Web v této fázi nepřijímá zákaznické údaje ani objednávky.
+    </div>
+    <a href="{{ url_for('index') }}" class="cart-checkout-btn">Zpět na produkty</a>
+</div>
+{% endblock %}

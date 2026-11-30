@@ -1,0 +1,32 @@
+ARROYA – AKTUALIZACE STEP 9
+
+DŮLEŽITÉ: Tento ZIP je aktualizační balíček, nikoli celý projekt.
+Obsahuje pouze 14 upravených souborů. Neobsahuje databáze ani nahrané obrázky.
+
+INSTALACE
+1. Nejdřív ukonči běžící Flask aplikaci.
+2. Udělej si kopii celé své složky arroya-eshop pro případ návratu.
+3. Otevři ZIP a zkopíruj jeho obsah PŘÍMO do skutečné složky projektu:
+   C:\Users\fkurk\Downloads\arroya-hlavni\arroya-admin-team-step7\arroya-eshop
+   Je to ta složka, ve které leží app.py.
+4. Potvrď sloučení složek a přepsání existujících souborů.
+5. NEMAŽ ani nepřepisuj složku instance ani static\uploads.
+6. Spusť aplikaci z této složky příkazem:
+   python app.py
+
+CO AKTUALIZACE OBSAHUJE
+- Klikací celou kartu produktu na úvodní stránce.
+- Extra tlačítka přiřaditelná k produktu, vlastní popisek, samostatné okno pro úpravu
+  a možnost zkopírovat popisek stejného tlačítka z jiného produktu.
+- Rozbalení popisku extra tlačítka na detailu produktu.
+- Aktivaci/deaktivaci produktu v administraci.
+- Neaktivní produkty zůstanou v administraci, ale nejsou vidět ve veřejném katalogu,
+  nejde otevřít jejich veřejný detail ani je přidat do košíku.
+- Při startu se automaticky doplní sloupec products.is_active do starší katalogové DB.
+  Stávající produkty budou výchozím nastavením aktivní.
+
+KONTROLA
+Byla provedena syntaktická kontrola Python souborů, parsování Jinja šablon
+a kontrola vloženého JavaScriptu. Kompletní spuštění Flask aplikace s reálnými
+závislostmi a databází zde nebylo možné provést. Proto po aktualizaci ověř
+web a administraci; databáze a obrázky zůstávají nedotčené.

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Správa přístupů – Arroya{% endblock %}
+{% block content %}
+<div class="admin-header">
+  <div><p class="admin-eyebrow">TÝM A ZABEZPEČENÍ</p><h1>Správa administrátorů</h1><p>Spravuj členy týmu, jejich role a přístup do jednotlivých částí e-shopu.</p></div>
+  <button class="btn-primary btn-big" type="button" onclick="document.getElementById('pridat-uzivatele').open = true; document.getElementById('pridat-uzivatele').scrollIntoView({behavior: 'smooth', block: 'start'});">+ Přidat uživatele</button>
+</div>
+<details class="admin-panel user-create-panel" id="pridat-uzivatele">
+  <summary class="user-create-summary">+ Přidat uživatele</summary>
+  <div class="user-create-content">
+    <h2>Nový účet</h2>
+    <p>Nový člen si při prvním přihlášení nastaví vlastní dvoufázové ověření.</p>
+    <form method="post" class="admin-form">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label>E-mail<input type="email" name="email" required maxlength="255"></label>
+      <label>Počáteční heslo (alespoň 12 znaků)<input type="password" name="password" minlength="12" required autocomplete="new-password"></label>
+      <label>Typ účtu<select name="role"><option value="manager">Správce</option>{% if current_user.is_owner %}<option value="business_owner">Vlastník firmy</option>{% endif %}</select></label>
+      <fieldset><legend>Oprávnění správce</legend>
+        {% for key, label in permission_labels.items() %}{% if key != 'users_manage' %}<label><input type="checkbox" name="permissions" value="{{ key }}"> {{ label }}</label>{% endif %}{% endfor %}
+        <p>Vlastník firmy automaticky získá provozní oprávnění. Správu oprávnění mu můžeš následně přidělit v profilu.</p>
+      </fieldset>
+      <button type="submit" class="btn-primary">Vytvořit účet</button>
+    </form>
+  </div>
+</details>
+<section class="admin-panel user-list-panel">
+  <div class="user-list-heading"><div><h2>Členové týmu</h2><p>Vyber člena a otevři detail jeho účtu.</p></div><span class="status-pill">{{ users|length }} účtů</span></div>
+  <div class="table-panel"><table class="admin-table"><thead><tr><th>E-mail</th><th>Typ</th><th>MFA</th><th>Stav účtu</th><th>Akce</th></tr></thead><tbody>
+  {% for user in users %}<tr>
+    <td class="product-name">{{ user.login_email }}</td>
+    <td>{{ role_labels.get(user.role, 'Správce') }}</td>
+    <td><span class="status-pill {{ 'status-ok' if user.totp_enabled else 'status-warn' }}">{{ 'Zapnuto' if user.totp_enabled else 'Čeká na nastavení' }}</span></td>
+    <td>{{ 'Aktivní' if user.is_active else 'Deaktivovaný' }}</td>
+    <td class="actions"><a class="btn-primary btn-small" href="{{ url_for('admin_user_detail', user_id=user.id) }}">Otevřít účet</a>
+      {% if not user.is_owner %}<form method="post" action="{{ url_for('admin_user_toggle', user_id=user.id) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn-secondary btn-small" type="submit">{{ 'Deaktivovat' if user.is_active else 'Aktivovat' }}</button></form>{% else %}<span class="status-pill">Chráněný účet</span>{% endif %}
+    </td>
+  </tr>{% else %}<tr><td colspan="5" class="empty-state">Zatím tu nejsou žádné účty.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Upravit stránku – {{ page.title }}{% endblock %}
+
+{% block content %}
+<section class="admin-form">
+    <h1>Upravit stránku: {{ page.title }}</h1>
+
+    <form method="post">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label>
+            Nadpis:
+            <input type="text" name="title" value="{{ page.title }}" required>
+        </label>
+
+        <label>
+            Obsah:
+            <textarea name="body" required>{{ page.body }}</textarea>
+        </label>
+
+        <button type="submit" class="btn-primary">Uložit</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Nastavení dvoufázového ověření{% endblock %}
+{% block content %}
+<section class="login">
+  <h1>Nastavení Google Authenticatoru</h1>
+  <p>V aplikaci Google Authenticator přidej nový účet. Naskenuj QR kód, nebo zadej tento tajný klíč ručně:</p>
+  <p><strong>{{ secret }}</strong></p>
+  <p><small>Účet: {{ current_user.login_email }} · Vydavatel: Arroya e-shop</small></p>
+  <form method="post">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label>Zadej aktuální šestimístný kód z aplikace
+      <input name="otp" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required>
+    </label>
+    <button class="btn-primary" type="submit">Zapnout dvoufázové ověření</button>
+  </form>
+</section>
+{% endblock %}

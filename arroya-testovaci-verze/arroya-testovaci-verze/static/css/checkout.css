@@ -1,0 +1,153 @@
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    margin: 0;
+    padding: 0;
+}
+
+.checkout-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #161b22;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #58a6ff;
+}
+
+.step-slider {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.step-tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border-bottom: 3px solid #30363d;
+    cursor: pointer;
+    color: #8b949e;
+    font-weight: bold;
+}
+
+    .step-tab.active {
+        border-color: #58a6ff;
+        color: #58a6ff;
+    }
+
+.step {
+    display: none;
+}
+
+    .step.active {
+        display: block;
+    }
+
+.form-row {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+    .form-row label {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .form-row input {
+        padding: 10px;
+        border: 1px solid #30363d;
+        background: #0d1117;
+        color: #e6edf3;
+        border-radius: 6px;
+    }
+
+.radio-option {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+    .radio-option input {
+        margin-right: 10px;
+    }
+
+.pickup-hidden {
+    display: none;
+}
+
+.cart-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: #21262d;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+    .cart-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+.total {
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: right;
+    color: #58a6ff;
+}
+
+.next-btn, .back-btn, .submit-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.next-btn {
+    background: #238636;
+    color: white;
+}
+
+.back-btn {
+    background: #30363d;
+    color: white;
+}
+
+.submit-btn {
+    background: #58a6ff;
+    color: #0d1117;
+    font-weight: bold;
+}
+
+.next-btn:hover {
+    background: #2ea043;
+}
+
+.back-btn:hover {
+    background: #484f58;
+}
+
+.submit-btn:hover {
+    background: #79c0ff;
+}
+.summary-box {
+    background: #21262d;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+    .summary-box p {
+        margin: 5px 0;
+    }

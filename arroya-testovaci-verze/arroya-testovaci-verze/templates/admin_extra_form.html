@@ -1,0 +1,37 @@
+<section class="admin-form">
+    {% if extra %}
+    <h1>Upravit extra tlačítko</h1>
+    <form method="post">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label>
+            Label:
+            <input type="text" name="label" value="{{ extra.label }}" required>
+        </label>
+
+        <label>
+            Obsah:
+            <textarea name="content" required>{{ extra.content }}</textarea>
+        </label>
+
+        <button type="submit" class="btn-primary">Uložit</button>
+        <a class="btn" href="{{ url_for('admin_extras') }}">Zpět</a>
+    </form>
+    {% else %}
+    <h1>Přidat extra tlačítko pro produkt: {{ product.name }}</h1>
+    <form method="post">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label>
+            Label:
+            <input type="text" name="label" required>
+        </label>
+
+        <label>
+            Obsah:
+            <textarea name="content" required></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary">Přidat</button>
+        <a class="btn" href="{{ url_for('admin_products') }}">Zpět</a>
+    </form>
+    {% endif %}
+</section>

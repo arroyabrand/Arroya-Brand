@@ -1,0 +1,26 @@
+<h1>Extra tlačítka – {{ product.name }}</h1>
+
+<form method="POST" class="extras-form">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label>Název tlačítka (label):</label>
+    <input type="text" name="label" required>
+
+    <label>Text po otevření (content):</label>
+    <textarea name="content" required></textarea>
+
+    <button class="btn-primary" type="submit">Přidat</button>
+</form>
+
+<h3>Existující extra tlačítka:</h3>
+
+<ul class="extras-list">
+    {% for extra in extras %}
+    <li>
+        <strong>{{ extra.label }}</strong>: {{ extra.content }}
+        <form action="{{ url_for('admin_extra_delete', extra_id=extra.id) }}" method="POST">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <button class="btn-danger btn-small">Smazat</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>

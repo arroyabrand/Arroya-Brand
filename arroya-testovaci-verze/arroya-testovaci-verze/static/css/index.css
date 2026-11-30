@@ -1,0 +1,105 @@
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #0f0f15, #1a1f2b, #0f0f15);
+    padding: 80px 20px;
+    text-align: center;
+    color: #c7d7ff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+.hero-inner h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero-inner p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* PRODUKTY – max 3 vedle sebe */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 40px;
+}
+
+/* KARTA PRODUKTU */
+.product-card {
+    background: #1a1f2b;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    transition: 0.2s;
+    overflow: hidden;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+
+    /* OBRÁZEK PRODUKTU – jen zaoblené rohy */
+    .product-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+    /* NÁZEV PRODUKTU */
+    .product-card h3 {
+        margin-top: 15px;
+        color: #c7d7ff;
+        font-size: 20px;
+    }
+
+    /* OCHUTNÁVKA POPISU */
+    .product-card .preview {
+        margin-top: 10px;
+        color: #aaa;
+        font-size: 15px;
+        height: 40px; /* aby byl text stejně vysoký */
+        overflow: hidden;
+    }
+
+    /* CENA */
+    .product-card .price {
+        margin-top: 10px;
+        font-size: 18px;
+        color: #4da3ff;
+        font-weight: bold;
+    }
+
+
+/* Celá karta produktu je jeden odkaz. */
+.product-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+    outline-offset: 4px;
+}
+.product-card-link:focus-visible { outline: 2px solid #4da3ff; }
+.product-card-link .product-card { height: 100%; }
+
+.product-card-shell { position: relative; min-width: 0; }
+.product-card-link { display: block; height: 100%; color: inherit; text-decoration: none; }
+.product-card { height: 100%; }
+.product-card-gallery { position: relative; overflow: hidden; border-radius: 12px; }
+.product-card-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery-arrow { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(10, 14, 22, .78); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.gallery-arrow:hover { background: #4da3ff; color: #0f0f15; }
+.gallery-prev { left: 10px; }
+.gallery-next { right: 10px; }
+.gallery-count { position: absolute; z-index: 4; right: 12px; bottom: 10px; padding: 4px 8px; border-radius: 20px; background: rgba(10,14,22,.75); color: #fff; font-size: 12px; }
+.product-card-rating { margin-top: 10px; color: #f5c451; font-weight: bold; }
+.product-card-rating small { color: #aaa; font-weight: normal; }
+.product-card-rating.muted-rating { color: #888; font-size: 13px; font-weight: normal; }
+@media (max-width: 900px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 24px; } }
+@media (max-width: 600px) { .products-grid { grid-template-columns: 1fr; padding: 16px; } }
+.product-card-shell { cursor: pointer; min-width: 0; }
+.product-card-shell:focus-visible { outline: 2px solid #4da3ff; outline-offset: 4px; border-radius: 12px; }
+.product-card-gallery { position: relative; }

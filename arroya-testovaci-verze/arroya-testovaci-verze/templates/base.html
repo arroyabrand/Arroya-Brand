@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Arroya{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    {% if (request.endpoint and request.endpoint.startswith('admin_')) or request.endpoint == 'login' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endif %}
+    {% block page_css %}{% endblock %}
+</head>
+<body class="{% if request.endpoint and request.endpoint.startswith('admin_') %}admin-body{% elif request.endpoint == 'login' %}auth-body{% endif %}">
+{% if request.endpoint and request.endpoint.startswith('admin_') %}
+    <header class="admin-topbar">
+        <div class="admin-brand"><a href="{{ url_for('admin_index') }}" class="logo">ARROYA</a></div>
+    </header>
+    <div class="admin-layout">
+        <aside class="admin-nav">
+            <h2>Admin panel</h2>
+            <nav aria-label="Administrace">
+                <ul>
+                    <li><a href="{{ url_for('admin_index') }}" class="{% if request.endpoint == 'admin_index' %}active{% endif %}">Dashboard</a></li>
+                    {% if current_user.can('audit_read') %}<li><a href="{{ url_for('admin_activity') }}" class="{% if request.endpoint == 'admin_activity' %}active{% endif %}">Historie aktivit</a></li>{% endif %}
+                    {% if current_user.can('products_read') %}<li><a href="{{ url_for('admin_products') }}" class="{% if request.endpoint in ['admin_products', 'admin_product_new', 'admin_product_edit'] %}active{% endif %}">Produkty</a></li>{% endif %}
+                    {% if current_user.can('orders_read') %}<li><a href="{{ url_for('admin_orders') }}" class="{% if request.endpoint == 'admin_orders' %}active{% endif %}">Objednávky</a></li>{% endif %}
+                    {% if current_user.can('settings_write') %}
+                        <li><a href="{{ url_for('admin_global_sizes') }}" class="{% if request.endpoint in ['admin_global_sizes', 'admin_global_size_delete'] %}active{% endif %}">Velikosti</a></li>
+                        <li><a href="{{ url_for('admin_extra_buttons') }}" class="{% if request.endpoint in ['admin_extra_buttons', 'admin_extra_button_delete'] %}active{% endif %}">Extra tlačítka</a></li>
+                    {% endif %}
+                    {% if current_user.can('content_write') %}
+                        <li><a href="{{ url_for('admin_page_edit', slug='about') }}" class="{% if request.view_args and request.view_args.get('slug') == 'about' %}active{% endif %}">O nás</a></li>
+                        <li><a href="{{ url_for('admin_page_edit', slug='contact') }}" class="{% if request.view_args and request.view_args.get('slug') == 'contact' %}active{% endif %}">Kontakty</a></li>
+                        <li><a href="{{ url_for('admin_page_edit', slug='faq') }}" class="{% if request.view_args and request.view_args.get('slug') == 'faq' %}active{% endif %}">FAQ</a></li>
+                    {% endif %}
+                    {% if current_user.can('users_manage') %}<li><a href="{{ url_for('admin_users') }}" class="{% if request.endpoint == 'admin_users' %}active{% endif %}">Správa přístupů</a></li>{% endif %}
+                </ul>
+            </nav>
+            <div class="admin-nav-bottom">
+                <form method="post" action="{{ url_for('logout') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="admin-logout">Odhlásit se</button>
+                </form>
+            </div>
+        </aside>
+        <main class="admin-main">
+{% elif request.endpoint == 'login' %}
+    <header class="auth-topbar"><a href="{{ url_for('login') }}" class="logo">ARROYA</a></header>
+{% else %}
+    <header>
+        <div class="nav-container">
+            <div class="nav-left"><h1 class="logo">ARROYA</h1></div>
+            <nav class="nav-right"><ul>
+                <li><a href="{{ url_for('index') }}">Produkty</a></li>
+                <li><a href="{{ url_for('about') }}">O nás</a></li>
+                <li><a href="{{ url_for('contact') }}">Kontakty</a></li>
+                <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                <li><a href="{{ url_for('cart') }}">Košík</a></li>
+            </ul></nav>
+        </div>
+    </header>
+{% endif %}
+    <div class="test-mode-banner" role="status">
+        <strong>ARROYA JE V TESTOVACÍM REŽIMU.</strong>
+        Web je ve fázi testování. Zákaznické účty, recenze, objednávky a platby nejsou dostupné.
+        Žádné skutečné objednávky ani platby nyní nepřijímáme.
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-messages">{% for category, message in messages %}<div class="flash-message {{ category if category else '' }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+{% if request.endpoint and request.endpoint.startswith('admin_') %}
+        </main>
+    </div>
+{% elif request.endpoint != 'login' %}
+    <footer><p>© 2026 Arroya – Moderní e‑shop · <a href="{{ url_for('privacy_policy') }}">Ochrana osobních údajů</a></p></footer>
+{% endif %}
+</body>
+</html>

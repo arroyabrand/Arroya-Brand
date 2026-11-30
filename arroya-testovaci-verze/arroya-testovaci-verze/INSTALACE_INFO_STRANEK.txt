@@ -1,0 +1,27 @@
+ARROYA – DOPLNĚNÍ STRÁNEK O NÁS, KONTAKTY A FAQ
+
+Tato aktualizace je určena do VNĚJŠÍ složky arroya-eshop, ve které je app.py
+ a ze které spouštíš `python app.py`.
+
+INSTALACE
+1. Zastav běžící Flask aplikaci.
+2. Udělej zálohu celé složky projektu.
+3. Rozbal obsah ZIPu přímo do vnější složky arroya-eshop.
+4. Potvrď přepsání souborů.
+5. Zachovej svou složku instance a static/uploads – aktualizace je neobsahuje.
+6. Spusť aplikaci obvyklým způsobem: python app.py
+
+CO JE NOVÉ
+- Veřejné stránky O nás, Kontakty a FAQ mají hotový obsahový layout.
+- Zachovává se stávající horní navigační lišta a barevný styl e-shopu.
+- Na každé stránce je tlačítko „Zpět do e-shopu“.
+- Texty stránek se ukládají do stávající tabulky PageContent a upravují se
+  v administraci přes již připravené položky O nás, Kontakty a FAQ.
+- Při prvním spuštění se chybějící stránky automaticky založí. Pokud už stránka
+  existuje, její text se nepřepíše.
+
+DŮLEŽITÉ
+Na stránce Kontakty jsou záměrně ponechaná pole DOPLŇTE. Nahraď je skutečnými
+kontaktními údaji v administraci před zveřejněním e-shopu.
+
+Aktualizace neobsahuje databáze ani nahrané obrázky, aby nepřepsala tvoje data.

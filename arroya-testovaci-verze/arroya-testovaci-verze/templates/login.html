@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Přihlášení do administrace – Arroya{% endblock %}
+{% block content %}
+<main class="auth-main">
+  <section class="auth-card">
+    <p class="admin-eyebrow">ZABEZPEČENÝ PŘÍSTUP</p>
+    <h1>Přihlášení do administrace</h1>
+    <p class="auth-description">Přihlas se do svého účtu Arroya.</p>
+    {% with messages = get_flashed_messages() %}{% if messages %}<div class="auth-flashes">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+    <form method="post" autocomplete="on">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label>E-mail<input type="email" name="email" autocomplete="username" placeholder="jmeno@firma.cz" required></label>
+      <label>Heslo<input type="password" name="password" autocomplete="current-password" placeholder="Tvoje heslo" required></label>
+      <label>Ověřovací kód z Google Authenticatoru<input type="text" name="otp" inputmode="numeric" pattern="[0-9 ]{6,8}" autocomplete="one-time-code" placeholder="6místný kód"></label>
+      <button type="submit" class="btn-primary auth-submit">Přihlásit se</button>
+    </form>
+    <p class="auth-footnote">Přístup je určen pouze pro oprávněné členy týmu.</p>
+  </section>
+</main>
+{% endblock %}

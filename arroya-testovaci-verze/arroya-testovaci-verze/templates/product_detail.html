@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} – Arroya{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/product_detail.css') }}">{% endblock %}
+{% block content %}
+<a class="pd-back-button" href="{{ url_for('index') }}">← Zpět na produkty</a>
+<div class="pd-wrapper">
+    <div class="pd-left">
+        <div class="pd-gallery" data-gallery data-images='{{ gallery_images|tojson|forceescape }}'>
+            {% if gallery_images %}<img class="pd-image" data-gallery-image src="{{ gallery_images[0] }}" alt="{{ product.name }}">{% else %}<img class="pd-image" data-gallery-image src="{{ url_for('static', filename='img/default.png') }}" alt="{{ product.name }}">{% endif %}
+            {% if gallery_images|length > 1 %}
+            <button class="gallery-arrow gallery-prev" type="button" data-gallery-prev aria-label="Předchozí fotografie">‹</button>
+            <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Další fotografie">›</button>
+            <span class="gallery-count" data-gallery-count>1 / {{ gallery_images|length }}</span>
+            {% endif %}
+        </div>
+        {% if gallery_images|length > 1 %}
+        <div class="pd-thumbnails">
+            {% for image in gallery_images %}<button type="button" data-gallery-thumb="{{ loop.index0 }}" aria-label="Zobrazit fotografii {{ loop.index }}"><img src="{{ image }}" alt=""></button>{% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <div class="pd-right">
+        <h1 class="pd-title">{{ product.name }}</h1>
+        <p class="pd-price">{{ "%.2f Kč"|format(product.price) }}</p>
+        <p class="pd-description">{{ product.description }}</p>
+        <p class="pd-detail-rating">{% if rating.count %}★ {{ "%.1f"|format(rating.average) }}/5 · {{ rating.count }} hodnocení{% else %}Zatím bez hodnocení{% endif %}</p>
+        {% if sizes %}<div class="pd-sizes"><h3>Velikosti:</h3><div class="pd-size-buttons">{% for s in sizes %}<button class="pd-size-btn" type="button" onclick="selectSize('{{ s.size.size }}')">{{ s.size.size }}</button>{% endfor %}</div></div>{% endif %}
+        <div class="pd-quantity"><h3>Množství:</h3><input id="qtyInput" type="number" min="1" value="1" class="pd-qty-input"></div>
+        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="size" id="selectedSize">
+            <input type="hidden" name="quantity" id="qtyInputHidden" value="1">
+            <button type="submit" class="pd-btn">Přidat do košíku</button>
+        </form>
+        {% if extras %}<div class="pd-extra-info"><h3>Další informace:</h3>{% for e in extras %}<details class="pd-extra-details"><summary class="pd-extra-summary">{{ e.button.label }}</summary>{% if e.content %}<div class="pd-extra-content">{{ e.content }}</div>{% endif %}</details>{% endfor %}</div>{% endif %}
+    </div>
+</div>
+<section class="reviews-section" id="reviews">
+    <div class="reviews-heading"><div><h2>Hodnocení zákazníků</h2></div></div>
+    <div class="test-mode-notice"><strong>Zákaznické recenze jsou v testovacím režimu vypnuté.</strong>Hodnocení zatím nelze přidávat ani zobrazovat.</div>
+</section>
+<script src="{{ url_for('static', filename='js/product_gallery.js') }}" defer></script>
+<script>
+function selectSize(size) { document.getElementById("selectedSize").value = size; }
+const qtyInput = document.getElementById("qtyInput");
+if (qtyInput) qtyInput.addEventListener("input", () => { document.getElementById("qtyInputHidden").value = Math.max(1, Number(qtyInput.value) || 1); });
+</script>
+{% endblock %}

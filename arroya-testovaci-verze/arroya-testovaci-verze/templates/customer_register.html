@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Vytvoření účtu – Arroya{% endblock %}
+{% block content %}
+<section class="customer-auth-wrap">
+    <h1>Vytvořit zákaznický účet</h1>
+    <form method="post" action="{{ url_for('customer_register', next=next_url) if next_url else url_for('customer_register') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label for="first_name">Jméno</label><input id="first_name" name="first_name" maxlength="100" autocomplete="given-name" required>
+        <label for="last_name">Příjmení</label><input id="last_name" name="last_name" maxlength="100" autocomplete="family-name" required>
+        <label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="255" autocomplete="email" required>
+        <label for="password">Heslo (alespoň 8 znaků)</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+        <p class="auth-note">Přečti si prosím <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener">informace o ochraně osobních údajů</a>. Údaje použijeme pro správu tvého zákaznického účtu a související služby e-shopu.</p>
+        {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+        <button type="submit">Vytvořit účet</button>
+    </form>
+    <p class="auth-note">Už účet máš? <a href="{{ url_for('customer_login', next=next_url) if next_url else url_for('customer_login') }}">Přihlásit se</a></p>
+    <a class="auth-button google-button" href="{{ url_for('customer_google_login') }}">Pokračovat přes Google</a>
+</section>
+{% endblock %}

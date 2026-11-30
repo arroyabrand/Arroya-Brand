@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Přihlášení – Arroya{% endblock %}
+{% block content %}
+<section class="customer-auth-wrap">
+    <h1>Přihlášení zákazníka</h1>
+    <form method="post" action="{{ url_for('customer_login', next=next_url) if next_url else url_for('customer_login') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Heslo</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+        {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+        <button type="submit">Přihlásit se</button>
+    </form>
+    <a class="auth-button google-button" href="{{ url_for('customer_google_login') }}">Přihlásit se přes Google</a>
+    <p class="auth-note">Ještě nemáš účet? <a href="{{ url_for('customer_register', next=next_url) if next_url else url_for('customer_register') }}">Vytvořit účet</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin – Arroya{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endblock %}
+{% block content %}
+{% if section == "products" %}
+    <div class="admin-header">
+        <div><p class="admin-eyebrow">KATALOG</p><h1>Produkty</h1></div>
+        {% if current_user.can('products_write') %}<a class="btn-primary btn-big" href="{{ url_for('admin_product_new') }}">+ Nový produkt</a>{% endif %}
+    </div>
+    <div class="admin-panel table-panel">
+        <table class="admin-table"><thead><tr><th>ID</th><th>Název</th><th>Cena</th><th>Stav</th><th>Akce</th></tr></thead><tbody>
+        {% for p in products %}<tr><td class="muted-cell">{{ p.id }}</td><td class="product-name">{{ p.name }}</td><td>{{ "%.2f Kč"|format(p.price) }}</td><td>{% if p.is_active %}<span class="status-pill status-active">Aktivní</span>{% else %}<span class="status-pill status-inactive">Neaktivní</span>{% endif %}</td><td class="actions">
+            {% if current_user.can('products_write') %}
+                <a class="btn-primary btn-small" href="{{ url_for('admin_product_edit', product_id=p.id) }}">Upravit</a>
+                <form method="post" action="{{ url_for('admin_product_toggle', product_id=p.id) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn-secondary btn-small" type="submit">{{ 'Deaktivovat' if p.is_active else 'Aktivovat' }}</button></form>
+                <form method="post" action="{{ url_for('admin_product_delete', product_id=p.id) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn-danger btn-small" type="submit">Smazat</button></form>
+            {% else %}<span class="status-pill">Pouze pro čtení</span>{% endif %}
+        </td></tr>{% else %}<tr><td colspan="5" class="empty-state">Zatím tu nejsou žádné produkty.</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+{% elif section == "product_form" %}
+    <div class="admin-header"><div><p class="admin-eyebrow">KATALOG</p><h1>{% if product %}Upravit produkt{% else %}Nový produkt{% endif %}</h1></div><a class="btn-secondary" href="{{ url_for('admin_products') }}">← Zpět na produkty</a></div>
+    <div class="admin-panel form-panel">{% include "admin_product_form.html" %}</div>
+{% elif section == "page_form" %}
+    <div class="admin-header"><div><p class="admin-eyebrow">OBSAH E-SHOPU</p><h1>Upravit stránku: {{ page.title }}</h1></div></div>
+    <div class="admin-panel form-panel">
+        <form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <label>Nadpis<input type="text" name="title" value="{{ page.title }}" required></label>
+            <label>Obsah stránky<textarea name="body" rows="18" required>{{ page.body }}</textarea></label>
+            <p class="muted-cell">Text se na e-shopu zobrazí se zachováním prázdných řádků a zalomení. HTML není potřeba vkládat.</p>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Uložit změny</button>
+                <a class="btn-secondary" href="{{ url_for('admin_index') }}">← Zpět do administrace</a>
+            </div>
+        </form>
+    </div>
+{% endif %}
+{% endblock %}

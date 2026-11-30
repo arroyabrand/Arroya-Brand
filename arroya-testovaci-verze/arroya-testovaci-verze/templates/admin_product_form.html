@@ -1,0 +1,179 @@
+<form method="post" enctype="multipart/form-data" class="product-admin-form">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_product_form.css') }}">
+
+    <h1 class="form-title">
+        {% if product %}Upravit produkt{% else %}Vytvořit produkt{% endif %}
+    </h1>
+
+    <label>Název produktu</label>
+    <input type="text" name="name" value="{{ product.name if product else '' }}" required>
+
+    <label>Cena (Kč)</label>
+    <input type="number" step="0.01" name="price" value="{{ product.price if product else '' }}" required>
+
+    <label>Popis</label>
+    <textarea name="description" rows="6" required>{{ product.description if product else '' }}</textarea>
+
+    <label>Hlavní obrázek (upload)</label>
+    <input type="file" name="image_file" accept="image/png,image/jpeg,image/gif,image/webp">
+
+    <label>Hlavní obrázek (URL)</label>
+    <input type="text" name="image_url" placeholder="https://..."
+           value="{{ product.image_path if product and product.image_path and product.image_path.startswith('http') else '' }}">
+
+    <label>Další fotografie produktu (můžeš vybrat více obrázků najednou)</label>
+    <input type="file" name="gallery_files" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
+    <p class="gallery-admin-help">První obrázek zůstává hlavní fotografií. Další fotografie se zobrazí zákazníkům v přepínací galerii.</p>
+
+    {% if product and product.image_path %}
+    <div class="current-image-box">
+        <p>Aktuální obrázek:</p>
+        <img src="{{ url_for('static', filename='uploads/' ~ product.image_path) if not product.image_path.startswith('http') else product.image_path }}">
+    </div>
+    {% endif %}
+
+    <h3>Velikosti</h3>
+    <div class="checkbox-group">
+        {% for size in global_sizes %}
+        <label class="checkbox-item">
+            <input type="checkbox" name="sizes" value="{{ size.id }}"
+                   {% if size.id in current_sizes %}checked{% endif %}>
+            {{ size.size }}
+        </label>
+        {% endfor %}
+    </div>
+
+    <h3>Extra tlačítka</h3>
+    <p class="extra-help">Vyber tlačítka, která se mají zobrazit u produktu. U každého můžeš nastavit vlastní text.</p>
+    <div class="extra-button-editor" id="extraButtonEditor">
+        {% for btn in extra_buttons %}
+        <div class="extra-editor-row" data-extra-row data-button-id="{{ btn.id }}">
+            <label class="checkbox-item extra-checkbox-label">
+                <input type="checkbox" name="extra_buttons" value="{{ btn.id }}" data-extra-checkbox
+                       {% if btn.id in current_extra_buttons %}checked{% endif %}>
+                <span>{{ btn.label }}</span>
+            </label>
+            <div class="extra-editor-actions">
+                <span class="extra-text-status" data-extra-status>{% if btn.id in current_extra_buttons and extra_contents.get(btn.id) %}Popisek vyplněn{% else %}Bez popisku{% endif %}</span>
+                <button class="btn-secondary btn-small" type="button" data-edit-extra {% if btn.id not in current_extra_buttons %}disabled{% endif %}>Upravit popisek</button>
+            </div>
+            <input type="hidden" name="extra_content_{{ btn.id }}" value="{{ extra_contents.get(btn.id, '') }}" data-extra-content>
+            <select class="extra-copy-source" data-copy-source aria-label="Zkopírovat popisek z jiného produktu">
+                <option value="">Zkopírovat z jiného produktu…</option>
+                {% for source in extra_copy_sources.get(btn.id, []) %}
+                <option value="{{ source.content }}">{{ source.product_name }} (ID {{ source.product_id }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% else %}
+        <p class="muted-cell">Zatím nemáš vytvořená žádná extra tlačítka. Nejdřív je vytvoř v sekci Extra tlačítka.</p>
+        {% endfor %}
+    </div>
+
+    <div class="extra-modal-backdrop" id="extraContentModal" hidden>
+        <div class="extra-modal" role="dialog" aria-modal="true" aria-labelledby="extraModalTitle">
+            <div class="extra-modal-header">
+                <h2 id="extraModalTitle">Upravit popisek tlačítka</h2>
+                <button type="button" class="extra-modal-close" data-close-extra aria-label="Zavřít">×</button>
+            </div>
+            <p class="extra-modal-hint">Text se zobrazí zákazníkovi po rozkliknutí tlačítka na detailu produktu. Po uložení popisku ještě ulož celý produkt tlačítkem dole na stránce.</p>
+            <label for="extraCopySelect">Zkopírovat popisek od stejného tlačítka u jiného produktu</label>
+            <select id="extraCopySelect">
+                <option value="">Vyber produkt…</option>
+            </select>
+            <label for="extraModalTextarea">Popisek tlačítka</label>
+            <textarea id="extraModalTextarea" rows="8" placeholder="Napiš popisek, který se zobrazí pod tlačítkem…"></textarea>
+            <div class="extra-modal-actions">
+                <button type="button" class="btn-secondary" data-close-extra>Zrušit</button>
+                <button type="button" class="btn-primary" id="saveExtraContent">Uložit popisek</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        const editor = document.getElementById('extraButtonEditor');
+        const modal = document.getElementById('extraContentModal');
+        if (!editor || !modal) return;
+        const textarea = document.getElementById('extraModalTextarea');
+        const copySelect = document.getElementById('extraCopySelect');
+        const title = document.getElementById('extraModalTitle');
+        let activeRow = null;
+
+        function updateRow(row) {
+            const checkbox = row.querySelector('[data-extra-checkbox]');
+            const editButton = row.querySelector('[data-edit-extra]');
+            const status = row.querySelector('[data-extra-status]');
+            const content = row.querySelector('[data-extra-content]').value;
+            editButton.disabled = !checkbox.checked;
+            status.textContent = content.trim() ? 'Popisek vyplněn' : 'Bez popisku';
+            row.classList.toggle('is-selected', checkbox.checked);
+        }
+
+        editor.querySelectorAll('[data-extra-row]').forEach(row => {
+            const checkbox = row.querySelector('[data-extra-checkbox]');
+            checkbox.addEventListener('change', () => updateRow(row));
+            row.querySelector('[data-edit-extra]').addEventListener('click', () => {
+                if (!checkbox.checked) return;
+                activeRow = row;
+                const label = row.querySelector('.extra-checkbox-label span').textContent.trim();
+                title.textContent = 'Upravit popisek: ' + label;
+                textarea.value = row.querySelector('[data-extra-content]').value;
+                copySelect.innerHTML = '<option value="">Vyber produkt…</option>';
+                const source = row.querySelector('[data-copy-source]');
+                Array.from(source.options).slice(1).forEach(option => {
+                    const copyOption = document.createElement('option');
+                    copyOption.value = option.value;
+                    copyOption.textContent = option.textContent;
+                    copySelect.appendChild(copyOption);
+                });
+                copySelect.value = '';
+                modal.hidden = false;
+                textarea.focus();
+            });
+            updateRow(row);
+        });
+
+        copySelect.addEventListener('change', () => {
+            if (copySelect.value !== '') textarea.value = copySelect.value;
+        });
+        document.getElementById('saveExtraContent').addEventListener('click', () => {
+            if (!activeRow) return;
+            activeRow.querySelector('[data-extra-content]').value = textarea.value;
+            updateRow(activeRow);
+            closeModal();
+        });
+        function closeModal() {
+            modal.hidden = true;
+            activeRow = null;
+        }
+        modal.querySelectorAll('[data-close-extra]').forEach(button => button.addEventListener('click', closeModal));
+        modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeModal(); });
+    })();
+    </script>
+
+    <button class="btn-submit" type="submit">
+        {% if product %}Uložit změny{% else %}Vytvořit produkt{% endif %}
+    </button>
+
+</form>
+
+{% if product and product.images %}
+<section class="admin-gallery-manager">
+    <h3>Správa dalších fotografií</h3>
+    <div class="admin-gallery-grid">
+        {% for image in product.images %}
+        <div class="admin-gallery-item">
+            <img src="{{ url_for('static', filename='uploads/' ~ image.image_path) if not image.image_path.startswith('http') else image.image_path }}" alt="Fotografie produktu">
+            <form method="post" action="{{ url_for('admin_product_image_delete', image_id=image.id) }}" onsubmit="return confirm('Opravdu odstranit tuto fotografii?');">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                <button class="btn-danger btn-small" type="submit">Odstranit fotografii</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

@@ -1,0 +1,209 @@
+/* ZRUŠÍME OMEZENÍ ŠÍŘKY Z BASE.HTML */
+main {
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* HLAVNÍ WRAPPER */
+.pd-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 60px;
+    width: 100%;
+}
+
+/* LEVÁ STRANA – OBRÁZEK */
+.pd-left {
+    width: 100%;
+}
+
+.pd-image {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+/* PRAVÁ STRANA – TEXT */
+.pd-right {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.pd-title {
+    font-size: 36px;
+    color: #c7d7ff;
+}
+
+.pd-price {
+    font-size: 26px;
+    color: #4da3ff;
+    font-weight: bold;
+}
+
+.pd-description {
+    font-size: 18px;
+    color: #ddd;
+}
+
+/* VELIKOSTI */
+.pd-size-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.pd-size-btn {
+    background: #1a1f2b;
+    color: #c7d7ff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .pd-size-btn:hover {
+        background: #4da3ff;
+        color: #0f0f15;
+    }
+
+/* MNOŽSTVÍ */
+.pd-quantity {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pd-qty-input {
+    width: 80px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #1a1f2b;
+    color: #c7d7ff;
+    font-size: 16px;
+}
+
+/* EXTRA TLAČÍTKA */
+.pd-extra-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pd-extra-btn {
+    background: #1a1f2b;
+    color: #c7d7ff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .pd-extra-btn:hover {
+        background: #4da3ff;
+        color: #0f0f15;
+    }
+
+/* TLAČÍTKO KOŠÍKU */
+.pd-btn {
+    display: inline-block;
+    background: #4da3ff;
+    color: #0f0f15;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+    .pd-btn:hover {
+        background: #77b8ff;
+    }
+
+
+
+/* EXTRA INFO */
+/* EXTRA INFO */
+.pd-extra-info {
+    margin-top: 30px;
+}
+
+.pd-extra-details {
+    background: #1a1f2b;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.pd-extra-summary {
+    color: #c7d7ff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.pd-extra-content {
+    margin-top: 10px;
+    color: #ddd;
+    font-size: 16px;
+}
+
+
+
+
+
+.pd-extra-info { margin-top: 8px; }
+.pd-extra-details { overflow: hidden; }
+.pd-extra-summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pd-extra-summary::-webkit-details-marker { display: none; }
+.pd-extra-summary::after { content: "+"; font-size: 22px; line-height: 1; color: #4da3ff; }
+.pd-extra-details[open] .pd-extra-summary::after { content: "−"; }
+.pd-extra-content { white-space: pre-line; line-height: 1.6; }
+
+.pd-back-button { display: inline-block; margin: 28px 60px 0; color: #c7d7ff; text-decoration: none; background: #1a1f2b; padding: 11px 16px; border-radius: 8px; }
+.pd-back-button:hover { background: #4da3ff; color: #0f0f15; }
+.pd-gallery { position: relative; }
+.pd-gallery .pd-image { display: block; width: 100%; max-height: 680px; object-fit: contain; background: #151923; }
+.pd-thumbnails { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.pd-thumbnails button { width: 76px; height: 76px; padding: 3px; border: 2px solid transparent; border-radius: 8px; background: #1a1f2b; cursor: pointer; }
+.pd-thumbnails button.is-active { border-color: #4da3ff; }
+.pd-thumbnails img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+.pd-detail-rating { color: #f5c451; font-weight: bold; }
+.reviews-section { width: 100%; padding: 30px 60px 60px; }
+.reviews-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #303747; }
+.reviews-heading h2 { color: #c7d7ff; margin-bottom: 7px; }
+.reviews-heading p { color: #aaa; }
+.review-open-button { white-space: nowrap; border: 0; cursor: pointer; }
+.reviews-list { display: grid; gap: 14px; padding-top: 20px; }
+.review-card { width: 100%; padding: 20px; border-radius: 12px; background: #1a1f2b; }
+.review-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+.review-meta strong { color: #c7d7ff; }
+.review-meta time { color: #9299a8; font-size: 13px; }
+.review-stars { color: #f5c451; letter-spacing: 2px; }
+.review-card p { color: #ddd; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reviews-empty { color: #999; padding: 20px 0; }
+.review-modal-backdrop { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.75); }
+.review-modal-backdrop[hidden] { display: none; }
+.review-modal { position: relative; width: min(560px, 100%); max-height: 90vh; overflow-y: auto; padding: 28px; border-radius: 16px; background: #1a1f2b; box-shadow: 0 20px 70px rgba(0,0,0,.5); }
+.review-modal h2 { color: #c7d7ff; margin-bottom: 8px; }
+.review-modal p { color: #aaa; margin-bottom: 18px; }
+.review-modal-close { position: absolute; right: 14px; top: 10px; border: 0; background: transparent; color: #fff; font-size: 30px; cursor: pointer; }
+.review-modal form > label { display: block; margin: 14px 0 8px; color: #c7d7ff; }
+.review-modal textarea { width: 100%; padding: 12px; border: 1px solid #394256; border-radius: 8px; background: #10141d; color: #fff; resize: vertical; margin-bottom: 16px; }
+.rating-picker { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 8px; border: 0; }
+.rating-picker legend { width: 100%; margin-bottom: 8px; color: #c7d7ff; }
+.rating-picker input { position: absolute; opacity: 0; }
+.rating-picker label span { color: #727887; font-size: 28px; cursor: pointer; }
+.rating-picker label:hover span, .rating-picker label:hover ~ label span, .rating-picker input:checked ~ span { color: #f5c451; }
+@media (max-width: 700px) { .pd-wrapper { grid-template-columns: 1fr; padding: 24px 18px; gap: 28px; } .pd-back-button { margin: 18px 18px 0; } .reviews-section { padding: 24px 18px 40px; } .reviews-heading { align-items: flex-start; flex-direction: column; } }
+.rating-picker label:has(input:checked) span,
+.rating-picker label:has(input:checked) ~ label span,
+.rating-picker label:hover span,
+.rating-picker label:hover ~ label span { color: #f5c451; }
